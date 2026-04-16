@@ -1,69 +1,140 @@
-# Deepfake Detection Web App
+# 🎭 Deepfake Detection Web App
 
-This is a Flask-based web application for detecting deepfakes in videos using PyTorch models. The app allows users to upload videos, processes them with a pre-trained model to classify as "REAL" or "FAKE," and displays results with extracted frames and faces.
+A Flask-based web application that detects deepfake videos using a deep learning pipeline built with PyTorch. The system processes uploaded videos, extracts frames and faces, and classifies them as **REAL** or **FAKE** with confidence scores and visual outputs.
 
-## Key Components
+---
 
-- **Main App**: `app.py` - A Flask web server that handles routing, video upload, model inference, and result rendering.
-- **Dependencies**: Listed in `requirements.txt` (includes Flask, PyTorch, OpenCV, etc.).
-- **Models**: Pre-trained PyTorch models in the `models/` folder (e.g., `model_90_acc_60_frames_final_data.pt`).
-- **Web Interface**: HTML templates in `templates/` (e.g., uploader, results pages) with CSS/JS in `static/`.
-- **Processing**: Extracts frames from uploaded videos, detects faces, runs inference on a ResNeXt-50 + LSTM model, and generates heatmaps/confidence scores.
+## 🚀 Features
 
-The app runs on CPU (no GPU required) and saves temporary files (videos, frames, faces) to `static/video/` and `static/images/`.
+* Upload and analyze video files via a web interface
+* Deepfake classification using a **ResNeXt-50 + LSTM** model
+* Frame extraction and face detection
+* Visualization of:
 
-## Prerequisites
+  * Extracted frames
+  * Detected faces with bounding boxes
+  * Prediction confidence scores
+* CPU-compatible (no GPU required)
 
-- Python 3.7+ installed (check with `python --version`).
-- Pip package manager installed.
-- Sufficient disk space for video processing and temporary files.
-- The `static/video/` and `static/images/` directories exist (they do based on the repo structure).
+---
 
-## Installation and Setup
+## 🧠 Model Details
 
-1. **Clone or Download the Repository**:
-   - Ensure you have the project files in a directory, e.g., `c:\Dhanush\DEEPFAKE DETECTION\Code`.
+* Architecture: **ResNeXt-50 + LSTM**
+* Framework: **PyTorch**
+* Pretrained model:
 
-2. **Navigate to the Project Directory**:
-   - Open a terminal (PowerShell) and run:
-     ```
-     cd "c:\Dhanush\DEEPFAKE DETECTION\Code"
-     ```
+  ```
+  models/model_90_acc_60_frames_final_data.pt
+  ```
 
-3. **Install Dependencies**:
-   - Run the following command to install required packages:
-     ```
-     pip install -r requirements.txt
-     ```
-   - This installs packages like Flask, torch, torchvision, opencv-python, face_recognition, etc. It may take a few minutes.
+---
 
-## Running the Application
+## 📁 Project Structure
 
-1. **Start the Flask Server**:
-   - Run the app with:
-     ```
-     python app.py
-     ```
-   - The app will run in debug mode and output something like:
-     ```
-     * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
-     ```
+```
+Deep-Fake-Detection/
+│
+├── app.py                  # Main Flask application
+├── requirements.txt       # Dependencies
+├── models/                # Pretrained models
+├── templates/             # HTML templates
+├── static/
+│   ├── video/             # Uploaded videos
+│   └── images/            # Extracted frames & faces
+```
 
-2. **Access the Web App**:
-   - Open a web browser and go to `http://127.0.0.1:5000/`.
-   - Navigate the app:
-     - Start at `/first` (first.html) or `/index1` (LandingPage.html).
-     - Go to `/index` (uploader.html) to upload a video.
-     - Upload a video file, select the number of frames to process (via a slider), and submit.
-     - View results on `/results` (results.html), showing prediction (REAL/FAKE), confidence, extracted frames, and faces with bounding boxes.
+---
 
-3. **Stop the App**:
-   - Press `Ctrl+C` in the terminal to stop the server.
+## ⚙️ Installation
 
-## Notes
+### 1. Clone the Repository
 
-- **Video Upload**: Only video files are supported. The app processes them locally and may take time depending on video length and frame count.
-- **Model Selection**: The code hardcodes `model_90_acc_60_frames_final_data.pt`. You can change `path_to_model` in `app.py` if needed.
-- **Errors**: If you encounter issues (e.g., missing modules), ensure all dependencies are installed. The app assumes face detection works (via `face_recognition`).
-- **No Build/Test Scripts**: No additional build steps or tests are defined. If you modify code, restart the app.
-- **Security**: This is a local demo app; do not deploy publicly without security hardening.
+```bash
+git clone https://github.com/dhanusherramuri/Deep-Fake-Detection.git
+cd Deep-Fake-Detection
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Running the Application
+
+```bash
+python app.py
+```
+
+Then open your browser and go to:
+
+```
+http://127.0.0.1:5000/
+```
+
+---
+
+## 🖥️ Usage
+
+1. Navigate to the upload page
+2. Upload a video file
+3. Select number of frames to process
+4. Submit and wait for processing
+5. View results:
+
+   * Prediction (REAL / FAKE)
+   * Confidence score
+   * Extracted frames & faces
+
+---
+
+## ⚠️ Notes
+
+* Processing time depends on video length and frame count
+* Ensure required folders exist:
+
+  ```
+  static/video/
+  static/images/
+  ```
+* Default model path is hardcoded in `app.py`
+* This is a **local demo project** — not production-ready
+
+---
+
+## 🛠️ Tech Stack
+
+* Python
+* Flask
+* PyTorch
+* OpenCV
+* face_recognition
+
+---
+
+## 📌 Future Improvements
+
+* GPU support for faster inference
+* Better UI/UX
+* Support for multiple models
+* API endpoints for external integration
+* Deployment (Docker / Cloud)
+
+---
+
+## 📄 License
+
+This project is for educational and research purposes.
+
+---
+
+## 👨‍💻 Author
+
+**Dhanush Erramuri**
+
+---
+
+⭐ If you found this useful, consider giving the repo a star!
